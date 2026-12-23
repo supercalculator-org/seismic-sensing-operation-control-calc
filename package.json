@@ -1,0 +1,21 @@
+{
+  "name": "0-4-vs-63-m-s-four-unit-system-runs-three-hit-the-ceiling-a-57-5-spread",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "0.4 vs 0.63 m/s: Four Unit-System Runs, Three Hit the Ceiling, a 57.5% Spread — reproducible calculators & Insights report",
+  "license": "MIT",
+  "author": "TRANSCEND DATA LLC",
+  "scripts": {
+    "run": "node src/run_all.js",
+    "test": "node src/run_all.js"
+  },
+  "keywords": [
+    "Physics & Mechanics",
+    "PH-07",
+    "trend",
+    "calculator",
+    "insights",
+    "open-data"
+  ]
+}

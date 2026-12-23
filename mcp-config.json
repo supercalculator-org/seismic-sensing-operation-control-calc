@@ -1,0 +1,365 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-03859",
+    "key": "ph-07-unit-system-seismic-elevator-low-speed-4-cases",
+    "kind": "trend",
+    "domain": "PH",
+    "sub_category": "PH-07",
+    "report_url": "https://www.supercalculator.top/insights/ph-07-unit-system-seismic-elevator-low-speed-4-cases"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_ph_9088_e11_elevator_safety_07_005_ph_9088",
+      "name_source": "generated from id + slug",
+      "calculator_id": "PH-9088",
+      "slug": "e11-elevator_safety-07-005--ph-9088",
+      "site_url": "https://www.supercalculator.top/calc/e11-elevator_safety-07-005--ph-9088",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "rated_speed": {
+            "type": "number",
+            "description": "rated_speed (m/s)",
+            "default": 1.6
+          },
+          "rated_speed_unit": {
+            "type": "string",
+            "enum": [
+              "m/s",
+              "m/min",
+              "ft/min",
+              "km/h"
+            ],
+            "default": "m/s"
+          },
+          "seismic_accel": {
+            "type": "number",
+            "description": "seismic_accel (m/s2)",
+            "default": 1.5
+          },
+          "seismic_accel_unit": {
+            "type": "string",
+            "enum": [
+              "m/s2",
+              "g",
+              "gal",
+              "ft/s2"
+            ],
+            "default": "m/s2"
+          },
+          "decel_rate": {
+            "type": "number",
+            "description": "decel_rate (m/s2)",
+            "default": 0.6
+          },
+          "decel_rate_unit": {
+            "type": "string",
+            "enum": [
+              "m/s2",
+              "g",
+              "ft/s2"
+            ],
+            "default": "m/s2"
+          },
+          "speed_ratio": {
+            "type": "number",
+            "description": "speed_ratio (empty)",
+            "default": 0.25
+          },
+          "speed_ratio_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "speed_cap": {
+            "type": "number",
+            "description": "speed_cap (m/s)",
+            "default": 0.63
+          },
+          "speed_cap_unit": {
+            "type": "string",
+            "enum": [
+              "m/s",
+              "m/min",
+              "ft/min"
+            ],
+            "default": "m/s"
+          },
+          "floor_height": {
+            "type": "number",
+            "description": "floor_height (m)",
+            "default": 3
+          },
+          "floor_height_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "mm",
+              "ft",
+              "in"
+            ],
+            "default": "m"
+          },
+          "response_delay": {
+            "type": "number",
+            "description": "response_delay (s)",
+            "default": 0.5
+          },
+          "response_delay_unit": {
+            "type": "string",
+            "enum": [
+              "s",
+              "ms",
+              "min"
+            ],
+            "default": "s"
+          },
+          "leveling_time": {
+            "type": "number",
+            "description": "leveling_time (s)",
+            "default": 1
+          },
+          "leveling_time_unit": {
+            "type": "string",
+            "enum": [
+              "s",
+              "ms"
+            ],
+            "default": "s"
+          }
+        },
+        "required": [
+          "rated_speed",
+          "seismic_accel",
+          "decel_rate",
+          "speed_ratio",
+          "speed_cap",
+          "floor_height",
+          "response_delay",
+          "leveling_time"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "low_speed": {
+            "type": "number",
+            "description": "low_speed (m/s)"
+          },
+          "seismic_ratio": {
+            "type": "number",
+            "description": "seismic_ratio (1)"
+          },
+          "braking_distance": {
+            "type": "number",
+            "description": "braking_distance (m)"
+          },
+          "response_distance": {
+            "type": "number",
+            "description": "response_distance (m)"
+          },
+          "total_stop_distance": {
+            "type": "number",
+            "description": "total_stop_distance (m)"
+          },
+          "stop_time": {
+            "type": "number",
+            "description": "stop_time (s)"
+          },
+          "safety_margin": {
+            "type": "number",
+            "description": "safety_margin (1)"
+          }
+        }
+      },
+      "source": "src/e11-elevator_safety-07-005--ph-9088.js"
+    },
+    {
+      "name": "calc_ph_8413_e10_uav_airframe_04_023_ph_8413",
+      "name_source": "generated from id + slug",
+      "calculator_id": "PH-8413",
+      "slug": "e10-uav_airframe-04-023--ph-8413",
+      "site_url": "https://www.supercalculator.top/calc/e10-uav_airframe-04-023--ph-8413",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "semi_chord": {
+            "type": "number",
+            "description": "semi_chord (m)",
+            "default": 0.35
+          },
+          "semi_chord_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "cm",
+              "mm",
+              "in"
+            ],
+            "default": "m"
+          },
+          "torsion_freq": {
+            "type": "number",
+            "description": "torsion_freq (Hz)",
+            "default": 6
+          },
+          "torsion_freq_unit": {
+            "type": "string",
+            "enum": [
+              "Hz",
+              "kHz",
+              "rad/s"
+            ],
+            "default": "Hz"
+          },
+          "bending_freq": {
+            "type": "number",
+            "description": "bending_freq (Hz)",
+            "default": 4
+          },
+          "bending_freq_unit": {
+            "type": "string",
+            "enum": [
+              "Hz",
+              "kHz",
+              "rad/s"
+            ],
+            "default": "Hz"
+          },
+          "mass_per_length": {
+            "type": "number",
+            "description": "mass_per_length (kg/m)",
+            "default": 8
+          },
+          "mass_per_length_unit": {
+            "type": "string",
+            "enum": [
+              "kg/m",
+              "g/cm",
+              "lb/ft"
+            ],
+            "default": "kg/m"
+          },
+          "air_density": {
+            "type": "number",
+            "description": "air_density (kg/m³)",
+            "default": 1.225
+          },
+          "air_density_unit": {
+            "type": "string",
+            "enum": [
+              "kg/m³",
+              "g/cm³",
+              "slug/ft³"
+            ],
+            "default": "kg/m³"
+          },
+          "design_dive_speed": {
+            "type": "number",
+            "description": "design_dive_speed (m/s)",
+            "default": 30
+          },
+          "design_dive_speed_unit": {
+            "type": "string",
+            "enum": [
+              "m/s",
+              "km/h",
+              "kt",
+              "ft/s"
+            ],
+            "default": "m/s"
+          },
+          "measured_torsion_freq": {
+            "type": "number",
+            "description": "measured_torsion_freq (Hz)",
+            "default": 5.85
+          },
+          "measured_torsion_freq_unit": {
+            "type": "string",
+            "enum": [
+              "Hz",
+              "rad/s"
+            ],
+            "default": "Hz"
+          },
+          "required_margin": {
+            "type": "number",
+            "description": "required_margin (-)",
+            "default": 1.2
+          }
+        },
+        "required": [
+          "semi_chord",
+          "torsion_freq",
+          "bending_freq",
+          "mass_per_length",
+          "air_density",
+          "design_dive_speed",
+          "measured_torsion_freq",
+          "required_margin"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "flutter_speed": {
+            "type": "number",
+            "description": "flutter_speed (m/s)"
+          },
+          "flutter_dynamic_pressure": {
+            "type": "number",
+            "description": "flutter_dynamic_pressure (Pa)"
+          },
+          "flutter_margin": {
+            "type": "number",
+            "description": "flutter_margin (-)"
+          },
+          "frequency_error_pct": {
+            "type": "number",
+            "description": "frequency_error_pct (%)"
+          },
+          "mass_ratio": {
+            "type": "number",
+            "description": "mass_ratio (-)"
+          },
+          "frequency_ratio": {
+            "type": "number",
+            "description": "frequency_ratio (-)"
+          }
+        }
+      },
+      "source": "src/e10-uav_airframe-04-023--ph-8413.js"
+    }
+  ]
+}

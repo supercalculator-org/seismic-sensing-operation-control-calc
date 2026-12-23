@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-03859",
+  "article_key": "ph-07-unit-system-seismic-elevator-low-speed-4-cases",
+  "title_en": "0.4 vs 0.63 m/s: Four Unit-System Runs, Three Hit the Ceiling, a 57.5% Spread",
+  "source_report": "https://www.supercalculator.top/insights/ph-07-unit-system-seismic-elevator-low-speed-4-cases",
+  "chart_type": "bar",
+  "unit": "m/s",
+  "labels": [
+    "SI 国际单位制",
+    "工程常用单位",
+    "英制单位",
+    "混合口径"
+  ],
+  "values": [
+    0.4,
+    0.63,
+    0.63,
+    0.63
+  ],
+  "highlight_index": 0
+}

@@ -1,0 +1,717 @@
+{
+  "article_id": "TRD-03859",
+  "article_key": "ph-07-unit-system-seismic-elevator-low-speed-4-cases",
+  "content_type": "data_trend_report",
+  "domain": "PH",
+  "sub_category": "PH-07",
+  "report_url": "https://www.supercalculator.top/insights/ph-07-unit-system-seismic-elevator-low-speed-4-cases",
+  "calculators": [
+    {
+      "id": "PH-9088",
+      "slug": "e11-elevator_safety-07-005--ph-9088",
+      "url": "https://www.supercalculator.top/calc/e11-elevator_safety-07-005--ph-9088",
+      "standard_ref": "EXT11-EN8173",
+      "title_en": "Seismic Sensing & Operation Control · Nearest-Landing Low-Speed Running Speed Calculator",
+      "title_zh": "地震感知与运行管制 · 就近停靠低速运行速度计算器",
+      "source_file": "src/e11-elevator_safety-07-005--ph-9088.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "rated_speed",
+            "type": "number",
+            "default_value": 1.6,
+            "min": 0.1,
+            "max": 10,
+            "step": 0.1,
+            "default_unit": "m/s",
+            "allowed_units": [
+              "m/s",
+              "m/min",
+              "ft/min",
+              "km/h"
+            ],
+            "unit_factors_to_si": {
+              "m/s": 1,
+              "m/min": 0.0166667,
+              "ft/min": 0.00508,
+              "km/h": 0.277778
+            }
+          },
+          {
+            "key": "seismic_accel",
+            "type": "number",
+            "default_value": 1.5,
+            "min": 0,
+            "max": 10,
+            "step": 0.01,
+            "default_unit": "m/s2",
+            "allowed_units": [
+              "m/s2",
+              "g",
+              "gal",
+              "ft/s2"
+            ],
+            "unit_factors_to_si": {
+              "m/s2": 1,
+              "g": 9.80665,
+              "gal": 0.01,
+              "ft/s2": 0.3048
+            }
+          },
+          {
+            "key": "decel_rate",
+            "type": "number",
+            "default_value": 0.6,
+            "min": 0.1,
+            "max": 2,
+            "step": 0.01,
+            "default_unit": "m/s2",
+            "allowed_units": [
+              "m/s2",
+              "g",
+              "ft/s2"
+            ],
+            "unit_factors_to_si": {
+              "m/s2": 1,
+              "g": 9.80665,
+              "ft/s2": 0.3048
+            }
+          },
+          {
+            "key": "speed_ratio",
+            "type": "number",
+            "default_value": 0.25,
+            "min": 0.05,
+            "max": 0.5,
+            "step": 0.01,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "speed_cap",
+            "type": "number",
+            "default_value": 0.63,
+            "min": 0.1,
+            "max": 2,
+            "step": 0.01,
+            "default_unit": "m/s",
+            "allowed_units": [
+              "m/s",
+              "m/min",
+              "ft/min"
+            ],
+            "unit_factors_to_si": {
+              "m/s": 1,
+              "m/min": 0.0166667,
+              "ft/min": 0.00508
+            }
+          },
+          {
+            "key": "floor_height",
+            "type": "number",
+            "default_value": 3,
+            "min": 2,
+            "max": 6,
+            "step": 0.1,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "mm",
+              "ft",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "mm": 0.001,
+              "ft": 0.3048,
+              "in": 0.0254
+            }
+          },
+          {
+            "key": "response_delay",
+            "type": "number",
+            "default_value": 0.5,
+            "min": 0.05,
+            "max": 3,
+            "step": 0.01,
+            "default_unit": "s",
+            "allowed_units": [
+              "s",
+              "ms",
+              "min"
+            ],
+            "unit_factors_to_si": {
+              "s": 1,
+              "ms": 0.001,
+              "min": 60
+            }
+          },
+          {
+            "key": "leveling_time",
+            "type": "number",
+            "default_value": 1,
+            "min": 0.1,
+            "max": 5,
+            "step": 0.1,
+            "default_unit": "s",
+            "allowed_units": [
+              "s",
+              "ms"
+            ],
+            "unit_factors_to_si": {
+              "s": 1,
+              "ms": 0.001
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "low_speed",
+            "unit": "m/s",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "seismic_ratio",
+            "unit": "1",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "braking_distance",
+            "unit": "m",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "response_distance",
+            "unit": "m",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "total_stop_distance",
+            "unit": "m",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "stop_time",
+            "unit": "s",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "safety_margin",
+            "unit": "1",
+            "precision": 4,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准实验条件",
+          "name_zh_tw": "標準實驗條件",
+          "name_en": "Standard Lab Condition",
+          "name_ja": "標準実験条件",
+          "name_fr": "Condition standard de laboratoire",
+          "name_es": "Condición estándar de laboratorio",
+          "inputs": {
+            "rated_speed": 1.6,
+            "seismic_accel": 0.5,
+            "decel_rate": 0.6,
+            "speed_ratio": 0.25,
+            "speed_cap": 0.63,
+            "floor_height": 3,
+            "response_delay": 0.5,
+            "leveling_time": 1
+          },
+          "units": {
+            "rated_speed": "m/s",
+            "seismic_accel": "m/s2",
+            "decel_rate": "m/s2",
+            "speed_ratio": "empty",
+            "speed_cap": "m/s",
+            "floor_height": "m",
+            "response_delay": "s",
+            "leveling_time": "s"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "临界反应/边界条件",
+          "name_zh_tw": "臨界反應/邊界條件",
+          "name_en": "Critical / Boundary Condition",
+          "name_ja": "臨界・境界実験条件",
+          "name_fr": "Condition critique / limite",
+          "name_es": "Condición crítica / límite",
+          "inputs": {
+            "rated_speed": 2.5,
+            "seismic_accel": 1.2,
+            "decel_rate": 0.5,
+            "speed_ratio": 0.25,
+            "speed_cap": 0.63,
+            "floor_height": 3,
+            "response_delay": 0.8,
+            "leveling_time": 1.2
+          },
+          "units": {
+            "rated_speed": "m/s",
+            "seismic_accel": "m/s2",
+            "decel_rate": "m/s2",
+            "speed_ratio": "empty",
+            "speed_cap": "m/s",
+            "floor_height": "m",
+            "response_delay": "s",
+            "leveling_time": "s"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限/失稳条件",
+          "name_zh_tw": "超限/失穩條件",
+          "name_en": "Out-of-Range / Instability Alert",
+          "name_ja": "範囲超過・不安定警告",
+          "name_fr": "Alerte hors plage / instabilité",
+          "name_es": "Alerta fuera de rango / inestabilidad",
+          "inputs": {
+            "rated_speed": 3,
+            "seismic_accel": 2.5,
+            "decel_rate": 0.4,
+            "speed_ratio": 0.25,
+            "speed_cap": 0.63,
+            "floor_height": 2.8,
+            "response_delay": 1.2,
+            "leveling_time": 1.5
+          },
+          "units": {
+            "rated_speed": "m/s",
+            "seismic_accel": "m/s2",
+            "decel_rate": "m/s2",
+            "speed_ratio": "empty",
+            "speed_cap": "m/s",
+            "floor_height": "m",
+            "response_delay": "s",
+            "leveling_time": "s"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "非SI/混合单位换算",
+          "name_zh_tw": "非SI/混合單位換算",
+          "name_en": "Non-SI / Mixed Units Conversion",
+          "name_ja": "非SI・混合単位換算",
+          "name_fr": "Conversion non-SI / unités mixtes",
+          "name_es": "Conversión no-SI / unidades mixtas",
+          "inputs": {
+            "rated_speed": 350,
+            "seismic_accel": 0.05,
+            "decel_rate": 2,
+            "speed_ratio": 0.25,
+            "speed_cap": 0.63,
+            "floor_height": 10,
+            "response_delay": 500,
+            "leveling_time": 1
+          },
+          "units": {
+            "rated_speed": "ft/min",
+            "seismic_accel": "g",
+            "decel_rate": "ft/s2",
+            "speed_ratio": "empty",
+            "speed_cap": "m/s",
+            "floor_height": "ft",
+            "response_delay": "ms",
+            "leveling_time": "s"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密误差与裕度校核",
+          "name_zh_tw": "精密誤差與裕度校核",
+          "name_en": "Precision & Error Margin Check",
+          "name_ja": "精密誤差・マージン検証",
+          "name_fr": "Contrôle d'erreur et de marge",
+          "name_es": "Control de error y margen",
+          "inputs": {
+            "rated_speed": 1.75,
+            "seismic_accel": 0.95,
+            "decel_rate": 0.65,
+            "speed_ratio": 0.22,
+            "speed_cap": 0.63,
+            "floor_height": 3.2,
+            "response_delay": 0.45,
+            "leveling_time": 0.9
+          },
+          "units": {
+            "rated_speed": "m/s",
+            "seismic_accel": "m/s2",
+            "decel_rate": "m/s2",
+            "speed_ratio": "empty",
+            "speed_cap": "m/s",
+            "floor_height": "m",
+            "response_delay": "s",
+            "leveling_time": "s"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "PH-8413",
+      "slug": "e10-uav_airframe-04-023--ph-8413",
+      "url": "https://www.supercalculator.top/calc/e10-uav_airframe-04-023--ph-8413",
+      "standard_ref": "EXT10-DO160G",
+      "title_en": "Structural Vibration & Modes · Flutter Speed · Frequency Error % Calculator",
+      "title_zh": "结构振动与模态 · 颤振速度 · 频率误差 % 计算器",
+      "source_file": "src/e10-uav_airframe-04-023--ph-8413.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "semi_chord",
+            "type": "number",
+            "default_value": 0.35,
+            "min": 0.001,
+            "max": 50,
+            "step": 0.001,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "cm",
+              "mm",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "cm": 0.01,
+              "mm": 0.001,
+              "in": 0.0254
+            }
+          },
+          {
+            "key": "torsion_freq",
+            "type": "number",
+            "default_value": 6,
+            "min": 0.1,
+            "max": 2000,
+            "step": 0.1,
+            "default_unit": "Hz",
+            "allowed_units": [
+              "Hz",
+              "kHz",
+              "rad/s"
+            ],
+            "unit_factors_to_si": {
+              "Hz": 1,
+              "kHz": 1000,
+              "rad/s": 0.15915494309189535
+            }
+          },
+          {
+            "key": "bending_freq",
+            "type": "number",
+            "default_value": 4,
+            "min": 0.1,
+            "max": 2000,
+            "step": 0.1,
+            "default_unit": "Hz",
+            "allowed_units": [
+              "Hz",
+              "kHz",
+              "rad/s"
+            ],
+            "unit_factors_to_si": {
+              "Hz": 1,
+              "kHz": 1000,
+              "rad/s": 0.15915494309189535
+            }
+          },
+          {
+            "key": "mass_per_length",
+            "type": "number",
+            "default_value": 8,
+            "min": 0.01,
+            "max": 5000,
+            "step": 0.01,
+            "default_unit": "kg/m",
+            "allowed_units": [
+              "kg/m",
+              "g/cm",
+              "lb/ft"
+            ],
+            "unit_factors_to_si": {
+              "kg/m": 1,
+              "g/cm": 0.1,
+              "lb/ft": 1.4881639435695537
+            }
+          },
+          {
+            "key": "air_density",
+            "type": "number",
+            "default_value": 1.225,
+            "min": 0.001,
+            "max": 2000,
+            "step": 0.001,
+            "default_unit": "kg/m³",
+            "allowed_units": [
+              "kg/m³",
+              "g/cm³",
+              "slug/ft³"
+            ],
+            "unit_factors_to_si": {
+              "kg/m³": 1,
+              "g/cm³": 1000,
+              "slug/ft³": 515.3788183931962
+            }
+          },
+          {
+            "key": "design_dive_speed",
+            "type": "number",
+            "default_value": 30,
+            "min": 0.1,
+            "max": 1000,
+            "step": 0.1,
+            "default_unit": "m/s",
+            "allowed_units": [
+              "m/s",
+              "km/h",
+              "kt",
+              "ft/s"
+            ],
+            "unit_factors_to_si": {
+              "m/s": 1,
+              "km/h": 0.2777777777777778,
+              "kt": 0.5144444444444445,
+              "ft/s": 0.3048
+            }
+          },
+          {
+            "key": "measured_torsion_freq",
+            "type": "number",
+            "default_value": 5.85,
+            "min": 0.1,
+            "max": 2000,
+            "step": 0.1,
+            "default_unit": "Hz",
+            "allowed_units": [
+              "Hz",
+              "rad/s"
+            ],
+            "unit_factors_to_si": {
+              "Hz": 1,
+              "rad/s": 0.15915494309189535
+            }
+          },
+          {
+            "key": "required_margin",
+            "type": "number",
+            "default_value": 1.2,
+            "min": 1,
+            "max": 3,
+            "step": 0.05,
+            "default_unit": "",
+            "allowed_units": [],
+            "unit_factors_to_si": {}
+          }
+        ],
+        "outputs": [
+          {
+            "key": "flutter_speed",
+            "unit": "m/s",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "flutter_dynamic_pressure",
+            "unit": "Pa",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "flutter_margin",
+            "unit": "",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "frequency_error_pct",
+            "unit": "%",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "mass_ratio",
+            "unit": "",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "frequency_ratio",
+            "unit": "",
+            "precision": 3,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准实验条件",
+          "name_zh_tw": "標準實驗條件",
+          "name_en": "Standard Lab Condition",
+          "name_ja": "標準実験条件",
+          "name_fr": "Condition standard de laboratoire",
+          "name_es": "Condición estándar de laboratorio",
+          "inputs": {
+            "semi_chord": 0.35,
+            "torsion_freq": 6,
+            "bending_freq": 4,
+            "mass_per_length": 8,
+            "air_density": 1.225,
+            "design_dive_speed": 30,
+            "measured_torsion_freq": 5.85,
+            "required_margin": 1.2
+          },
+          "units": {
+            "semi_chord": "m",
+            "torsion_freq": "Hz",
+            "bending_freq": "Hz",
+            "mass_per_length": "kg/m",
+            "air_density": "kg/m³",
+            "design_dive_speed": "m/s",
+            "measured_torsion_freq": "Hz"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "临界反应/边界条件",
+          "name_zh_tw": "臨界反應/邊界條件",
+          "name_en": "Critical / Boundary Condition",
+          "name_ja": "臨界・境界実験条件",
+          "name_fr": "Condition critique / limite",
+          "name_es": "Condición crítica / límite",
+          "inputs": {
+            "semi_chord": 0.35,
+            "torsion_freq": 6,
+            "bending_freq": 4,
+            "mass_per_length": 8,
+            "air_density": 1.225,
+            "design_dive_speed": 36,
+            "measured_torsion_freq": 5.85,
+            "required_margin": 1.2
+          },
+          "units": {
+            "semi_chord": "m",
+            "torsion_freq": "Hz",
+            "bending_freq": "Hz",
+            "mass_per_length": "kg/m",
+            "air_density": "kg/m³",
+            "design_dive_speed": "m/s",
+            "measured_torsion_freq": "Hz"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限/失稳条件",
+          "name_zh_tw": "超限/失穩條件",
+          "name_en": "Out-of-Range / Instability Alert",
+          "name_ja": "範囲超過・不安定警告",
+          "name_fr": "Alerte hors plage / instabilité",
+          "name_es": "Alerta fuera de rango / inestabilidad",
+          "inputs": {
+            "semi_chord": 0.35,
+            "torsion_freq": 6,
+            "bending_freq": 4,
+            "mass_per_length": 8,
+            "air_density": 1.225,
+            "design_dive_speed": 45,
+            "measured_torsion_freq": 6.85,
+            "required_margin": 1.2
+          },
+          "units": {
+            "semi_chord": "m",
+            "torsion_freq": "Hz",
+            "bending_freq": "Hz",
+            "mass_per_length": "kg/m",
+            "air_density": "kg/m³",
+            "design_dive_speed": "m/s",
+            "measured_torsion_freq": "Hz"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "非SI/混合单位换算",
+          "name_zh_tw": "非SI/混合單位換算",
+          "name_en": "Non-SI / Mixed Units Conversion",
+          "name_ja": "非SI・混合単位換算",
+          "name_fr": "Conversion non-SI / unités mixtes",
+          "name_es": "Conversión no-SI / unidades mixtas",
+          "inputs": {
+            "semi_chord": 13.78,
+            "torsion_freq": 6,
+            "bending_freq": 4,
+            "mass_per_length": 5.373,
+            "air_density": 1.225,
+            "design_dive_speed": 58.3,
+            "measured_torsion_freq": 5.85,
+            "required_margin": 1.2
+          },
+          "units": {
+            "semi_chord": "in",
+            "torsion_freq": "Hz",
+            "bending_freq": "Hz",
+            "mass_per_length": "lb/ft",
+            "air_density": "kg/m³",
+            "design_dive_speed": "kt",
+            "measured_torsion_freq": "Hz"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密误差与裕度校核",
+          "name_zh_tw": "精密誤差與裕度校核",
+          "name_en": "Precision & Error Margin Check",
+          "name_ja": "精密誤差・マージン検証",
+          "name_fr": "Contrôle d'erreur et de marge",
+          "name_es": "Control de error y margen",
+          "inputs": {
+            "semi_chord": 0.35,
+            "torsion_freq": 6,
+            "bending_freq": 4.2,
+            "mass_per_length": 8,
+            "air_density": 1.175,
+            "design_dive_speed": 30,
+            "measured_torsion_freq": 5.95,
+            "required_margin": 1.2
+          },
+          "units": {
+            "semi_chord": "m",
+            "torsion_freq": "Hz",
+            "bending_freq": "Hz",
+            "mass_per_length": "kg/m",
+            "air_density": "kg/m³",
+            "design_dive_speed": "m/s",
+            "measured_torsion_freq": "Hz"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}
